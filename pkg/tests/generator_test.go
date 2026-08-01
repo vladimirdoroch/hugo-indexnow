@@ -29,9 +29,9 @@ func TestCreateIndexNowData(t *testing.T) {
 	
 	assert.Len(t, data, 2, "Should create data for 2 pages")
 	
-	assert.Equal(t, cfg.APIKey, data[0].Key, "API key should match")
-	assert.Equal(t, "/page1.html", data[0].URL, "URL should match")
-	assert.Equal(t, "", data[0].Host, "Host should be empty in mock test")
+	assert.Equal(t, cfg.APIKey, data[0]["key"], "API key should match")
+	assert.Equal(t, "/page1.html", data[0]["url"], "URL should match")
+	assert.Equal(t, "", data[0]["host"], "Host should be empty in mock test")
 }
 
 // TestRenderIndexNowTemplate tests template rendering
@@ -43,7 +43,7 @@ func TestRenderIndexNowTemplate(t *testing.T) {
 	indexnow := NewIndexNow(cfg, fs)
 	
 	// Create test data
-	testData := []PageData{
+	testData := []map[string]interface{}{
 		{Key: cfg.APIKey, URL: "/page1.html", Host: "example.com"},
 		{Key: cfg.APIKey, URL: "/page2.html", Host: "example.com"},
 	}
@@ -63,7 +63,6 @@ func TestRenderIndexNowTemplate(t *testing.T) {
 func TestIndexNowFileGeneration(t *testing.T) {
 	// This would test the full file generation process
 	// In a real implementation, we'd need to mock a Hugo site
-	
 	t.Log("TestIndexNowFileGeneration - Placeholder for actual integration testing")
 	
 	// The actual file generation requires a proper Hugo site context

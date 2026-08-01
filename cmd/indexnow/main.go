@@ -6,7 +6,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/yourname/hugo-indexnow/indexnow/pkg"
+	"github.com/vladimirdoroch/hugo-indexnow/indexnow/pkg"
 )
 
 func main() {
