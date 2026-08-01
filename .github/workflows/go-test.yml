@@ -26,4 +26,4 @@ jobs:
     - name: Run tests
       run: |
         cd indexnow
-        go test ./... -v
+        go test ./... -coverprofile=coverage.out

@@ -1,0 +1,6 @@
+{
+    "sonarlint.connectedMode.project": {
+        "connectionId": "vladimirdoroch-public",
+        "projectKey": "vladimirdoroch_hugo-indexnow"
+    }
+}

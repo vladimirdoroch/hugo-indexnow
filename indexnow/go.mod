@@ -1,4 +1,4 @@
-module github.com/yourname/hugo-indexnow
+module github.com/vladimirdoroch/hugo-indexnow
 
 go 1.21
 
