@@ -97,3 +97,34 @@ indexnow: true
 ```
 
 Set `indexnow: false` to exclude a specific page from IndexNow.
+
+## Testing
+
+This project includes unit tests that can be run using:
+
+```bash
+cd indexnow
+go test ./...
+```
+
+A GitHub Actions workflow is included to automatically run tests on every push and pull request.
+
+## Contributing
+
+Contributions are welcome! Please submit issues and pull requests to the GitHub repository.
+
+## License
+
+MIT License - see the LICENSE file for details.
+
+## SonarQube Configuration
+
+This package includes a `sonar-project.properties` file that can be used to analyze the code with SonarQube Cloud. The configuration:
+- Analyzes source code in `indexnow/cmd` and `indexnow/pkg` directories
+- Excludes test files, vendor directories, and node_modules
+- Uses standard Go analysis settings
+- Is optimized for the project's structure
+
+To use this configuration with SonarQube Cloud:
+1. Place the `sonar-project.properties` file in your repository root
+2. Run SonarScanner CLI to analyze the code
