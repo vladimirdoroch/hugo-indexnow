@@ -2,23 +2,9 @@
 
 A Hugo package that generates IndexNow files for better Bing search engine support.
 
-## Project Structure
+## Overview
 
-```
-indexnow/
-├── cmd/
-│   └── indexnow/
-│       └── main.go     # CLI entry point
-├── pkg/
-│   ├── indexnow.go     # Main package with core functionality
-│   ├── config.go       # Configuration handling
-│   ├── generator.go    # File generation logic
-│   └── tests/          # Unit tests
-│       ├── indexnow_test.go
-│       └── generator_test.go
-├── go.mod              # Go module definition
-└── README.md           # This file
-```
+This package provides Hugo themes with the capability to generate IndexNow files that can be submitted to Bing's IndexNow service. IndexNow is a service that allows website owners to submit URLs to search engines quickly and easily, improving SEO and search visibility.
 
 ## Features
 
@@ -31,34 +17,17 @@ indexnow/
 
 ## Installation
 
+### For Hugo Themes
+
+Add this package to your Hugo theme by including it as a dependency:
+
 ```bash
 go get github.com/yourname/hugo-indexnow
 ```
 
-## Usage
-
-### Command Line Interface
-
-```bash
-# Generate IndexNow files
-indexnow generate
-
-# Show help
-indexnow help
+Or if using Go modules, add to your `go.mod` file:
 ```
-
-### In Hugo Themes
-
-```go
-import "github.com/yourname/hugo-indexnow/indexnow/pkg"
-
-// Load configuration
-indexnowCfg := indexnow.LoadConfig(hugoConfig)
-indexnowPkg := indexnow.NewIndexNow(indexnowCfg, fs)
-
-// Initialize and generate files
-indexnowPkg.Init()
-indexnowPkg.GenerateIndexNowFiles(site)
+require github.com/yourname/hugo-indexnow v0.1.0
 ```
 
 ## Configuration
@@ -85,6 +54,24 @@ indexnow:
     - "/private/"
 ```
 
+## Usage in Themes
+
+In your Hugo theme's Go code:
+
+```go
+import "github.com/yourname/hugo-indexnow/indexnow/pkg"
+
+// Initialize IndexNow package
+indexnowCfg := indexnow.LoadConfig(hugoConfig)
+indexnowPkg := indexnow.NewIndexNow(indexnowCfg, fs)
+
+// Initialize the package
+indexnowPkg.Init()
+
+// Generate IndexNow files during site build
+indexnowPkg.GenerateIndexNowFiles(site)
+```
+
 ## Page Parameters
 
 You can control IndexNow inclusion on a per-page basis using page parameters:
@@ -97,6 +84,33 @@ indexnow: true
 ```
 
 Set `indexnow: false` to exclude a specific page from IndexNow.
+
+## Output Format
+
+The package generates an `indexnow.json` file with the following structure:
+
+```json
+[
+  {
+    "key": "YOUR_API_KEY",
+    "url": "https://example.com/page",
+    "host": "example.com"
+  },
+  {
+    "key": "YOUR_API_KEY", 
+    "url": "https://example.com/another-page",
+    "host": "example.com"
+  }
+]
+```
+
+## Integration with Hugo Build Process
+
+The package integrates with Hugo's build lifecycle and automatically generates IndexNow files when you run:
+
+```bash
+hugo
+```
 
 ## Testing
 
@@ -119,7 +133,7 @@ MIT License - see the LICENSE file for details.
 
 ## SonarQube Configuration
 
-This package includes a `sonar-project.properties` file that can be used to analyze the code with SonarQube Cloud. The configuration:
+This project includes a `sonar-project.properties` file that can be used to analyze the code with SonarQube Cloud. The configuration:
 - Analyzes source code in `indexnow/cmd` and `indexnow/pkg` directories
 - Excludes test files, vendor directories, and node_modules
 - Uses standard Go analysis settings

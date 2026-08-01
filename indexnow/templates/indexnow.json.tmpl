@@ -1,0 +1,9 @@
+[
+{{- range $index, $page := .Pages }}
+  {
+    "key": "{{ $page.Key }}",
+    "url": "{{ $page.URL }}",
+    "host": "{{ $page.Host }}"
+  }{{ if not $index }}, {{ end }}
+{{- end }}
+]
